@@ -15,13 +15,26 @@
 
     <header-component></header-component>
 
-    <main class="pt-32">
+    <main class="">
         <!-- Page Header -->
-        <section class="relative py-20 overflow-hidden">
-            <div class="orb orb-1 opacity-20"></div>
-            <div class="container mx-auto px-6 text-center">
-                <h1 class="text-4xl sm:text-5xl lg:text-8xl font-black mb-8">Genre <span class="text-cyan-400">Specializations</span></h1>
-                <p class="max-w-2xl mx-auto text-lg text-slate-400 reveal">Every genre has its own notation grammar. We are fluent in all of them.</p>
+        <section class="interior-hero">
+            <div class="interior-hero-bg" style="background-image: url('assets/images/genres_collage.png');"></div>
+            <div class="interior-hero-overlay"></div>
+            <div class="interior-hero-grid"></div>
+            <div class="interior-hero-orb-1 bg-gradient-to-br from-cyan-500/20 to-transparent"></div>
+            <div class="interior-hero-orb-2 bg-gradient-to-br from-cyan-500/20 to-transparent"></div>
+            
+            <div class="container mx-auto px-6 text-center relative z-10">
+                <div class="interior-hero-badge">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Genre Specialist</span>
+                </div>
+                
+                <h1 class="text-3xl sm:text-5xl lg:text-8xl font-black mb-8 leading-none tracking-tight">
+                    Genre <span class="hero-title-gradient">Specializations</span>
+                </h1>
+                
+                <p class="interior-hero-subtitle reveal">Every genre has its own notation grammar. We are fluent in all of them.</p>
             </div>
         </section>
 
@@ -53,8 +66,8 @@
                 <!-- Jazz -->
                 <div class="flex flex-col lg:flex-row-reverse items-center gap-16 reveal">
                     <div class="lg:w-1/2">
-                        <div class="w-20 h-20 bg-violet-500/10 rounded-3xl flex items-center justify-center text-violet-400 mb-8"><i data-lucide="music" class="w-10 h-10"></i></div>
-                        <h2 class="text-4xl lg:text-5xl text-left mb-6">Jazz & <span class="text-violet-400">Improvisation</span></h2>
+                        <div class="w-20 h-20 bg-cyan-500/10 rounded-3xl flex items-center justify-center text-cyan-400 mb-8"><i data-lucide="music" class="w-10 h-10"></i></div>
+                        <h2 class="text-4xl lg:text-5xl text-left mb-6">Jazz & <span class="text-cyan-400">Improvisation</span></h2>
                         <p class="text-slate-400 mb-8 leading-relaxed">Capturing the "feel" of jazz is an art. We specialize in transcribing complex rhythmic displacements, swing ratios, and advanced harmonic extensions.</p>
                         <div class="grid grid-cols-2 gap-4">
                             <div class="glass-card p-4 text-xs font-bold uppercase tracking-widest text-slate-500 text-center">Lead Sheets</div>
@@ -66,7 +79,7 @@
                     <div class="lg:w-1/2">
                         <div class="relative rounded-3xl overflow-hidden border border-white/10 group">
                             <img src="assets/images/genres_collage.png" alt="Jazz" class="w-full transition-transform duration-1000 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-violet-500/10 mix-blend-overlay"></div>
+                            <div class="absolute inset-0 bg-cyan-500/10 mix-blend-overlay"></div>
                         </div>
                     </div>
                 </div>
@@ -74,8 +87,8 @@
                 <!-- Film & Games -->
                 <div class="flex flex-col lg:flex-row items-center gap-16 reveal">
                     <div class="lg:w-1/2">
-                        <div class="w-20 h-20 bg-purple-500/10 rounded-3xl flex items-center justify-center text-purple-400 mb-8"><i data-lucide="film" class="w-10 h-10"></i></div>
-                        <h2 class="text-4xl lg:text-5xl text-left mb-6">Film & <span class="text-purple-400">Game Scoring</span></h2>
+                        <div class="w-20 h-20 bg-cyan-500/10 rounded-3xl flex items-center justify-center text-cyan-400 mb-8"><i data-lucide="film" class="w-10 h-10"></i></div>
+                        <h2 class="text-4xl lg:text-5xl text-left mb-6">Film & <span class="text-cyan-400">Game Scoring</span></h2>
                         <p class="text-slate-400 mb-8 leading-relaxed">Production-ready scoring. We integrate SMPTE timecodes, cues, and synthesizer patches into a cohesive orchestral layout suitable for professional recording sessions.</p>
                         <div class="grid grid-cols-2 gap-4">
                             <div class="glass-card p-4 text-xs font-bold uppercase tracking-widest text-slate-500 text-center">Sync Cues</div>
@@ -87,7 +100,7 @@
                     <div class="lg:w-1/2">
                         <div class="relative rounded-3xl overflow-hidden border border-white/10 group">
                             <img src="assets/images/audio_waveform_visual.png" alt="Film" class="w-full transition-transform duration-1000 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-purple-500/10 mix-blend-overlay"></div>
+                            <div class="absolute inset-0 bg-cyan-500/10 mix-blend-overlay"></div>
                         </div>
                     </div>
                 </div>
@@ -98,7 +111,7 @@
         <!-- Specialized Workflows -->
         <section class="bg-slate-900/50 border-y border-white/5 py-24">
             <div class="container mx-auto px-6">
-                <h2 class="text-4xl lg:text-5xl text-center mb-20">Specialized <span class="text-violet-400">Workflows</span></h2>
+                <h2 class="text-4xl lg:text-5xl text-center mb-20">Specialized <span class="text-cyan-400">Workflows</span></h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div class="glass-card overflow-hidden reveal group">
                         <div class="h-40 overflow-hidden">
@@ -147,21 +160,21 @@
                                 </div>
                             </div>
                             <div class="bg-white/5 p-6 rounded-2xl border border-white/5 flex items-center gap-4 hover:bg-white/10 transition-all cursor-pointer group">
-                                <div class="w-12 h-12 rounded-full bg-violet-500 flex items-center justify-center text-white"><i data-lucide="play" class="w-5 h-5 fill-current"></i></div>
+                                <div class="w-12 h-12 rounded-full bg-cyan-500 flex items-center justify-center text-white"><i data-lucide="play" class="w-5 h-5 fill-current"></i></div>
                                 <div>
                                     <h5 class="text-sm font-bold">Jazz</h5>
                                     <p class="text-sm text-slate-300 font-bold">Blue Swing Trio</p>
                                 </div>
                             </div>
                             <div class="bg-white/5 p-6 rounded-2xl border border-white/5 flex items-center gap-4 hover:bg-white/10 transition-all cursor-pointer group">
-                                <div class="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center text-white"><i data-lucide="play" class="w-5 h-5 fill-current"></i></div>
+                                <div class="w-12 h-12 rounded-full bg-cyan-500 flex items-center justify-center text-white"><i data-lucide="play" class="w-5 h-5 fill-current"></i></div>
                                 <div>
                                     <h5 class="text-sm font-bold">Film</h5>
                                     <p class="text-sm text-slate-300 font-bold">Desert Winds Cue</p>
                                 </div>
                             </div>
                             <div class="bg-white/5 p-6 rounded-2xl border border-white/5 flex items-center gap-4 hover:bg-white/10 transition-all cursor-pointer group">
-                                <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center text-white"><i data-lucide="play" class="w-5 h-5 fill-current"></i></div>
+                                <div class="w-12 h-12 rounded-full bg-cyan-500 flex items-center justify-center text-white"><i data-lucide="play" class="w-5 h-5 fill-current"></i></div>
                                 <div>
                                     <h5 class="text-sm font-bold">Pop/Rock</h5>
                                     <p class="text-sm text-slate-300 font-bold">Neon City Groove</p>
