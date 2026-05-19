@@ -112,26 +112,351 @@
             </div>
         </section>
 
-        <!-- Interactive Score Viewer Preview -->
-        <section class="bg-slate-900/50">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-4xl lg:text-6xl mb-20">Live <span class="text-cyan-400">Score Viewer</span></h2>
-                <div class="glass-card p-8 lg:p-12 reveal overflow-hidden max-w-4xl mx-auto">
-                    <div class="flex justify-between items-center mb-8 pb-8 border-b border-white/10">
-                        <div class="flex gap-4">
-                            <button class="p-2 rounded bg-white/5 hover:bg-white/10"><i data-lucide="play" class="w-5 h-5"></i></button>
-                            <button class="p-2 rounded bg-white/5 hover:bg-white/10"><i data-lucide="pause" class="w-5 h-5"></i></button>
-                            <div class="h-10 w-px bg-white/10 mx-2"></div>
-                            <button class="p-2 rounded bg-white/5 hover:bg-white/10"><i data-lucide="zoom-in" class="w-5 h-5"></i></button>
+        <!-- Interactive Live Score Viewer Section -->
+        <section id="interactive-score-viewer" class="relative overflow-hidden bg-slate-950/20 py-24 md:py-32">
+            <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+            <div class="container mx-auto px-6">
+                <!-- Section Title -->
+                <div class="text-center mb-16 md:mb-24 reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full bg-cyan-500/10 border border-cyan-500/20">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-cyan-400">Proprietary Collaboration Portal</span>
+                    </div>
+                    <h2 class="text-4xl lg:text-6xl mb-6">Live <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">Score Viewer</span></h2>
+                    <p class="text-slate-400 max-w-2xl mx-auto text-base">
+                        Eliminate static PDFs and messy email chains. Co-ordinate, annotate, and play draft scores in real-time.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <!-- Left Column: Rich Context and Interactive Steps -->
+                    <div class="lg:col-span-5 space-y-8 reveal">
+                        <div class="space-y-4">
+                            <h3 class="text-3xl lg:text-4xl text-left leading-tight">
+                                A New Era in <br><span class="text-cyan-400">Creative Alignment</span>
+                            </h3>
+                            <p class="text-slate-400 text-sm leading-relaxed text-left">
+                                NotationPro's web-native editing platform bridges the gap between creative composition and technical notation. Witness updates in real time, audition modifications with realistic virtual instruments, and coordinate with your dedicated engraver instantly.
+                            </p>
                         </div>
-                        <div class="flex items-center gap-2 text-sm text-slate-400">
-                            <i data-lucide="music" class="w-4 h-4 text-cyan-400"></i> Symphony No. 5 - L.V. Beethoven
+
+                        <!-- Interlocking feature hierarchy list -->
+                        <div class="space-y-4">
+                            <div id="featureStep1" class="feature-step-item active-item p-4 rounded-2xl border border-white/5 bg-white/2 hover:border-cyan-500/20 transition-all duration-300 flex gap-4" onclick="selectScoreFeature(1)">
+                                <div class="step-badge w-8 h-8 rounded-lg bg-white/5 text-slate-400 flex items-center justify-center font-bold text-xs shrink-0 transition-colors">01</div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-left text-white mb-1">Dynamic Revision History</h4>
+                                    <p class="text-xs text-slate-500 text-left leading-normal">Toggle draft updates, compare historical files side-by-side, or rollback versions with one click.</p>
+                                </div>
+                            </div>
+
+                            <div id="featureStep2" class="feature-step-item p-4 rounded-2xl border border-white/5 bg-white/2 hover:border-violet-500/20 transition-all duration-300 flex gap-4" onclick="selectScoreFeature(2)">
+                                <div class="step-badge w-8 h-8 rounded-lg bg-white/5 text-slate-400 flex items-center justify-center font-bold text-xs shrink-0 transition-colors">02</div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-left text-white mb-1">Measure-Specific Comments</h4>
+                                    <p class="text-xs text-slate-500 text-left leading-normal">Hover precise markers, review collaborative feedback from our team, or drop pins directly onto staves.</p>
+                                </div>
+                            </div>
+
+                            <div id="featureStep3" class="feature-step-item p-4 rounded-2xl border border-white/5 bg-white/2 hover:border-purple-500/20 transition-all duration-300 flex gap-4" onclick="selectScoreFeature(3)">
+                                <div class="step-badge w-8 h-8 rounded-lg bg-white/5 text-slate-400 flex items-center justify-center font-bold text-xs shrink-0 transition-colors">03</div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-left text-white mb-1">Hi-Fi VST Playback Engine</h4>
+                                    <p class="text-xs text-slate-500 text-left leading-normal">Audition draft scores utilizing hyper-realistic, cloud-rendered synthesizers and orchestral samples.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA Controls -->
+                        <div class="flex items-center gap-6 pt-4">
+                            <a href="dashboard.html" class="btn-primary px-8 py-3.5 text-sm">
+                                Open Client Dashboard <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
                         </div>
                     </div>
-                    <img src="assets/images/portfolio_score.png" alt="Score Preview" class="w-full rounded-lg shadow-xl">
+
+                    <!-- Right Column: Interactive Workstation Mockup -->
+                    <div class="lg:col-span-7 reveal">
+                        <div class="glass-card overflow-hidden shadow-[0_20px_50px_rgba(56,189,248,0.18)] border border-white/15 relative">
+                            
+                            <!-- Workstation Toolbar -->
+                            <div class="px-5 py-3.5 bg-slate-950/90 border-b border-white/10 flex items-center justify-between text-xs backdrop-blur-md">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-500/90"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/90"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-green-500/90"></span>
+                                    <span id="scoreFileName" class="text-slate-400 font-bold ml-2 font-mono tracking-tight text-[11px]">Symphony_No5_v2.musicxml</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <!-- Dynamic Version Selector -->
+                                    <select id="scoreVersionSelect" class="bg-white/5 border border-white/10 rounded px-2.5 py-1 text-[10px] text-slate-300 font-semibold focus:outline-none focus:border-cyan-400 cursor-pointer" onchange="changeScoreVersion(this.value)">
+                                        <option value="v2" selected>Draft v2 (Active)</option>
+                                        <option value="v1">Draft v1 (Archived)</option>
+                                        <option value="final">Final Approved Score</option>
+                                    </select>
+                                    <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 font-bold text-[9px] uppercase tracking-wider animate-pulse">Live Link</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Editor Interactive Canvas -->
+                            <div id="scoreCanvas" class="relative min-h-[380px] bg-slate-900/60 flex flex-col justify-between cursor-crosshair overflow-hidden group/canvas" style="background-image: url('assets/images/live_score_viewer.png'); background-size: cover; background-position: top; transition: background-image 0.4s ease;" onclick="handleScoreCanvasClick(event)">
+                                
+                                <!-- Dark Overlay filter for premium contrast with pins -->
+                                <div class="absolute inset-0 bg-slate-950/20 pointer-events-none group-hover/canvas:bg-slate-950/30 transition-colors duration-300"></div>
+
+                                <!-- Floating Interactive Commentary Pins (Dynamic & Reactive) -->
+                                <div id="annotationPinsContainer">
+                                    <!-- Pin 1 -->
+                                    <div class="annotation-marker" style="top: 28%; left: 25%;" data-id="1">
+                                        <div class="annotation-tooltip">
+                                            <div class="flex items-center gap-2 mb-2 pb-1.5 border-b border-white/5">
+                                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi9UY2qimECHSU61xJxGj6GkHW7FP6-a2lqg&s" class="w-4 h-4 rounded-full" alt="Julian">
+                                                <span class="font-bold text-[10px] text-cyan-400">Julian (Lead Engraver)</span>
+                                                <span class="text-[8px] text-slate-500 ml-auto">10m ago</span>
+                                            </div>
+                                            <p class="text-[10px] text-slate-300 leading-normal text-left font-medium">Measure 12: Adjusted violin staccato weights to comply with performance standards.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Pin 2 -->
+                                    <div class="annotation-marker violet" style="top: 64%; left: 72%;" data-id="2">
+                                        <div class="annotation-tooltip">
+                                            <div class="flex items-center gap-2 mb-2 pb-1.5 border-b border-white/5">
+                                                <div class="w-4 h-4 rounded-full bg-purple-500 flex items-center justify-center text-white text-[8px] font-bold">ER</div>
+                                                <span class="font-bold text-[10px] text-purple-400">Elena Rossi (Editor)</span>
+                                                <span class="text-[8px] text-slate-500 ml-auto">2h ago</span>
+                                            </div>
+                                            <p class="text-[10px] text-slate-300 leading-normal text-left font-medium">Measure 28: Added delicate harp glissando here. Excellent texture fit!</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Real-time Custom Annotation Helper Overlay -->
+                                <div class="absolute top-4 right-4 z-20 pointer-events-none opacity-0 group-hover/canvas:opacity-100 transition-opacity duration-300">
+                                    <span class="text-[9px] bg-slate-950/85 border border-white/10 text-slate-400 px-2 py-1 rounded-md backdrop-blur-sm">Click anywhere on score to drop comment pin</span>
+                                </div>
+
+                                <!-- Dynamic scrolling playhead tracking bar -->
+                                <div id="scorePlayhead" class="score-playhead" style="left: 0%;"></div>
+
+                                <!-- Dynamic Notification Toast -->
+                                <div id="scoreToast" class="score-toast">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                    <span id="toastMessage" class="text-slate-300 font-medium">Success! Pin created.</span>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Audio Controller Console -->
+                            <div id="audioControllerPanel" class="px-5 py-4 bg-slate-950/95 border-t border-white/10 flex flex-col gap-2.5">
+                                <div class="flex items-center justify-between text-[10px]">
+                                    <span class="text-slate-500 font-semibold tracking-wide uppercase text-[8px]">Cloud MIDI Synthesizer Player</span>
+                                    <span id="scoreTimer" class="font-mono text-cyan-400 font-bold bg-cyan-950/30 px-2 py-0.5 rounded border border-cyan-500/10">00:00 / 03:20</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <!-- Play/Pause Button Trigger -->
+                                    <button id="scorePlayBtn" class="w-10 h-10 rounded-full bg-cyan-500 flex items-center justify-center text-white shrink-0 hover:scale-105 transition-all shadow-[0_0_15px_rgba(34,188,248,0.4)]" onclick="toggleScorePlayback()">
+                                        <i id="playBtnIcon" data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                                    </button>
+                                    
+                                    <!-- Dynamic dancing Waveform bars -->
+                                    <div class="flex items-center gap-1.5 flex-grow h-7">
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 35%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 55%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 75%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 50%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 90%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 65%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 45%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 70%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 80%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 55%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 35%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 60%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 85%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 45%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 70%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 30%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 20%;"></div>
+                                    </div>
+                                    
+                                    <button class="p-1.5 text-slate-400 hover:text-white rounded hover:bg-white/5 transition-colors">
+                                        <i data-lucide="volume-2" class="w-4.5 h-4.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
+
+        <!-- Script containing the robust Vanilla JS interaction logic -->
+        <script>
+            let isPlaying = false;
+            let playheadInterval = null;
+            let currentPlayheadLeft = 0;
+            let currentSeconds = 0;
+            const totalDurationSeconds = 200; // 03:20
+
+            function toggleScorePlayback() {
+                const playBtn = document.getElementById('scorePlayBtn');
+                const panel = document.getElementById('audioControllerPanel');
+                const playhead = document.getElementById('scorePlayhead');
+                const timer = document.getElementById('scoreTimer');
+                const playBtnIcon = document.getElementById('playBtnIcon');
+                
+                isPlaying = !isPlaying;
+                
+                if (isPlaying) {
+                    // Update state to playing
+                    panel.classList.add('playing');
+                    playBtn.classList.remove('bg-cyan-500');
+                    playBtn.classList.add('bg-violet-500');
+                    playBtnIcon.setAttribute('data-lucide', 'pause');
+                    
+                    // Interval to drive playhead and timer tracking
+                    playheadInterval = setInterval(() => {
+                        currentSeconds += 0.5;
+                        currentPlayheadLeft = (currentSeconds / totalDurationSeconds) * 100;
+                        
+                        if (currentPlayheadLeft >= 100) {
+                            currentPlayheadLeft = 0;
+                            currentSeconds = 0;
+                        }
+                        
+                        playhead.style.left = currentPlayheadLeft + '%';
+                        
+                        // Render timer format MM:SS
+                        const m = Math.floor(currentSeconds / 60).toString().padStart(2, '0');
+                        const s = Math.floor(currentSeconds % 60).toString().padStart(2, '0');
+                        timer.innerText = `${m}:${s} / 03:20`;
+                    }, 500);
+
+                    showToast("Synthesizer playback active");
+                } else {
+                    // Update state to paused
+                    panel.classList.remove('playing');
+                    playBtn.classList.remove('bg-violet-500');
+                    playBtn.classList.add('bg-cyan-500');
+                    playBtnIcon.setAttribute('data-lucide', 'play');
+                    
+                    clearInterval(playheadInterval);
+                    showToast("Synthesizer playback paused");
+                }
+                
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            }
+
+            function selectScoreFeature(stepId) {
+                // Clear active feature highlighting
+                for (let i = 1; i <= 3; i++) {
+                    const step = document.getElementById(`featureStep${i}`);
+                    if (step) step.classList.remove('active-item');
+                }
+                
+                // Set active feature
+                const activeStep = document.getElementById(`featureStep${stepId}`);
+                if (activeStep) activeStep.classList.add('active-item');
+
+                // Trigger UI response to show features clearly
+                const playhead = document.getElementById('scorePlayhead');
+                if (stepId === 1) {
+                    // Revision history feature select
+                    changeScoreVersion("v1");
+                    document.getElementById('scoreVersionSelect').value = "v1";
+                    playhead.style.left = "0%";
+                    currentSeconds = 0;
+                    currentPlayheadLeft = 0;
+                } else if (stepId === 2) {
+                    // Bar Annotations select - simulate hover on pin 1
+                    playhead.style.left = "25%";
+                    currentSeconds = 50; // 25% of 200s
+                    showToast("Engraver pin annotations highlighted");
+                } else if (stepId === 3) {
+                    // Audio Player select
+                    if (!isPlaying) {
+                        toggleScorePlayback();
+                    }
+                    playhead.style.left = "50%";
+                    currentSeconds = 100;
+                    showToast("High fidelity VST engine rendering");
+                }
+            }
+
+            function changeScoreVersion(ver) {
+                const canvas = document.getElementById('scoreCanvas');
+                const title = document.getElementById('scoreFileName');
+                
+                if (ver === 'v2') {
+                    canvas.style.backgroundImage = "url('assets/images/live_score_viewer.png')";
+                    title.innerText = "Symphony_No5_v2.musicxml";
+                    showToast("Switched to Draft Version 2");
+                } else if (ver === 'v1') {
+                    canvas.style.backgroundImage = "url('assets/images/portfolio_score.png')";
+                    title.innerText = "Symphony_No5_v1_draft.musicxml";
+                    showToast("Switched to Draft Version 1");
+                } else if (ver === 'final') {
+                    canvas.style.backgroundImage = "url('assets/images/sheet_music_preview.png')";
+                    title.innerText = "Symphony_No5_Final_Approved.musicxml";
+                    showToast("Switched to Final Rendered Score");
+                }
+            }
+
+            function handleScoreCanvasClick(event) {
+                // Return early if clicking standard annotation pins or select version
+                if (event.target.closest('.annotation-marker') || event.target.closest('#scoreVersionSelect')) {
+                    return;
+                }
+                
+                const canvas = document.getElementById('scoreCanvas');
+                const container = document.getElementById('annotationPinsContainer');
+                const rect = canvas.getBoundingClientRect();
+                
+                // Compute click location in percentages
+                const clickX = ((event.clientX - rect.left) / rect.width) * 100;
+                const clickY = ((event.clientY - rect.top) / rect.height) * 100;
+                
+                // Create pin element
+                const newPin = document.createElement('div');
+                newPin.className = "annotation-marker";
+                newPin.style.left = `${clickX}%`;
+                newPin.style.top = `${clickY}%`;
+                
+                // Create tooltip element
+                const tooltip = document.createElement('div');
+                tooltip.className = "annotation-tooltip";
+                
+                tooltip.innerHTML = `
+                    <div class="flex items-center gap-2 mb-2 pb-1.5 border-b border-white/5">
+                        <div class="w-4 h-4 rounded-full bg-cyan-500 flex items-center justify-center text-white text-[8px] font-bold">ME</div>
+                        <span class="font-bold text-[10px] text-cyan-400">You (Composer)</span>
+                        <span class="text-[8px] text-slate-500 ml-auto">Just now</span>
+                    </div>
+                    <p class="text-[10px] text-slate-300 leading-normal text-left font-medium">Measure annotating. Left feedback at this exact measure.</p>
+                `;
+                
+                newPin.appendChild(tooltip);
+                container.appendChild(newPin);
+                
+                showToast("Annotation pin created successfully!");
+            }
+
+            function showToast(msg) {
+                const toast = document.getElementById('scoreToast');
+                const text = document.getElementById('toastMessage');
+                
+                text.innerText = msg;
+                toast.classList.add('visible');
+                
+                setTimeout(() => {
+                    toast.classList.remove('visible');
+                }, 3000);
+            }
+        </script>
 
         <!-- Premium Dashboard Preview -->
         <section>

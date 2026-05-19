@@ -191,104 +191,248 @@
                         </div>
                     </div>
                     <div class="lg:w-1/2 reveal">
-                        <div class="glass-card overflow-hidden shadow-[0_20px_50px_rgba(56,189,248,0.15)] border border-white/15 relative">
-                            <!-- Top toolbar of the mockup score editor -->
-                            <div class="px-4 py-3 bg-slate-950/80 border-b border-white/10 flex items-center justify-between text-xs backdrop-blur-md">
+                        <div class="glass-card overflow-hidden shadow-[0_20px_50px_rgba(56,189,248,0.18)] border border-white/15 relative">
+                            
+                            <!-- Workstation Toolbar -->
+                            <div class="px-5 py-3.5 bg-slate-950/90 border-b border-white/10 flex items-center justify-between text-xs backdrop-blur-md">
                                 <div class="flex items-center gap-2">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
-                                    <span class="text-slate-400 font-bold ml-2 font-mono tracking-tight">Symphony_No5_v2.musicxml</span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-500/90"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/90"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-green-500/90"></span>
+                                    <span id="aboutScoreFileName" class="text-slate-400 font-bold ml-2 font-mono tracking-tight text-[11px]">Symphony_No5_v2.musicxml</span>
                                 </div>
                                 <div class="flex items-center gap-3">
-                                    <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 font-bold text-[9px] uppercase tracking-wider">Active Stream</span>
+                                    <!-- Dynamic Version Selector -->
+                                    <select id="aboutScoreVersionSelect" class="bg-white/5 border border-white/10 rounded px-2.5 py-1 text-[10px] text-slate-300 font-semibold focus:outline-none focus:border-cyan-400 cursor-pointer" onchange="changeAboutScoreVersion(this.value)">
+                                        <option value="v2" selected>Draft v2 (Active)</option>
+                                        <option value="v1">Draft v1 (Archived)</option>
+                                        <option value="final">Final Approved Score</option>
+                                    </select>
+                                    <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 font-bold text-[9px] uppercase tracking-wider animate-pulse">Live Link</span>
                                 </div>
                             </div>
                             
-                            <!-- Editor Canvas Mockup -->
-                            <div class="p-6 bg-white/5 relative min-h-[260px] flex flex-col justify-between">
+                            <!-- Editor Interactive Canvas -->
+                            <div id="aboutScoreCanvas" class="relative min-h-[380px] bg-slate-900/60 flex flex-col justify-between cursor-crosshair overflow-hidden group/canvas" style="background-image: url('assets/images/live_score_viewer.png'); background-size: cover; background-position: top; transition: background-image 0.4s ease;" onclick="handleAboutScoreCanvasClick(event)">
                                 
-                                <!-- Interactive comment overlay pins -->
-                                <div class="absolute top-1/4 left-1/3 z-20">
-                                    <div class="flex items-center gap-2 bg-slate-950/90 border border-cyan-500/30 text-[10px] px-2.5 py-1.5 rounded-lg shadow-xl backdrop-blur-md pin-pulse">
-                                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi9UY2qimECHSU61xJxGj6GkHW7FP6-a2lqg&s" class="w-4 h-4 rounded-full" alt="User">
-                                        <span class="text-slate-300 font-medium">Julian: <span class="text-cyan-400">Measure 24 - adjust staccato</span></span>
+                                <!-- Dark Overlay filter for premium contrast with pins -->
+                                <div class="absolute inset-0 bg-slate-950/20 pointer-events-none group-hover/canvas:bg-slate-950/30 transition-colors duration-300"></div>
+
+                                <!-- Floating Interactive Commentary Pins (Dynamic & Reactive) -->
+                                <div id="aboutAnnotationPinsContainer">
+                                    <!-- Pin 1 -->
+                                    <div class="annotation-marker" style="top: 28%; left: 25%;" data-id="1">
+                                        <div class="annotation-tooltip">
+                                            <div class="flex items-center gap-2 mb-2 pb-1.5 border-b border-white/5">
+                                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi9UY2qimECHSU61xJxGj6GkHW7FP6-a2lqg&s" class="w-4 h-4 rounded-full" alt="Julian">
+                                                <span class="font-bold text-[10px] text-cyan-400">Julian (Lead Engraver)</span>
+                                                <span class="text-[8px] text-slate-500 ml-auto">10m ago</span>
+                                            </div>
+                                            <p class="text-[10px] text-slate-300 leading-normal text-left font-medium">Measure 12: Adjusted violin staccato weights to comply with performance standards.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Pin 2 -->
+                                    <div class="annotation-marker violet" style="top: 64%; left: 72%;" data-id="2">
+                                        <div class="annotation-tooltip">
+                                            <div class="flex items-center gap-2 mb-2 pb-1.5 border-b border-white/5">
+                                                <div class="w-4 h-4 rounded-full bg-purple-500 flex items-center justify-center text-white text-[8px] font-bold">ER</div>
+                                                <span class="font-bold text-[10px] text-purple-400">Elena Rossi (Editor)</span>
+                                                <span class="text-[8px] text-slate-500 ml-auto">2h ago</span>
+                                            </div>
+                                            <p class="text-[10px] text-slate-300 leading-normal text-left font-medium">Measure 28: Added delicate harp glissando here. Excellent texture fit!</p>
+                                        </div>
                                     </div>
                                 </div>
-                                
-                                <div class="absolute bottom-1/3 right-8 z-20">
-                                    <div class="flex items-center gap-2 bg-slate-950/90 border border-violet-500/30 text-[10px] px-2.5 py-1.5 rounded-lg shadow-xl backdrop-blur-md">
-                                        <div class="w-4 h-4 rounded-full bg-violet-500 flex items-center justify-center text-white text-[8px] font-bold">ER</div>
-                                        <span class="text-slate-300 font-medium">Elena: <span class="text-violet-400">Added harp glissando here</span></span>
-                                    </div>
+
+                                <!-- Real-time Custom Annotation Helper Overlay -->
+                                <div class="absolute top-4 right-4 z-20 pointer-events-none opacity-0 group-hover/canvas:opacity-100 transition-opacity duration-300">
+                                    <span class="text-[9px] bg-slate-950/85 border border-white/10 text-slate-400 px-2 py-1 rounded-md backdrop-blur-sm">Click anywhere on score to drop comment pin</span>
                                 </div>
 
-                                <!-- Simulated Staves (musical lines) using stylish CSS lines -->
-                                <div class="space-y-3 opacity-20 w-full mt-4">
-                                    <div class="border-b border-white h-1.5 w-full"></div>
-                                    <div class="border-b border-white h-1.5 w-full"></div>
-                                    <div class="border-b border-white h-1.5 w-full"></div>
-                                    <div class="border-b border-white h-1.5 w-full"></div>
-                                    <div class="border-b border-white h-1.5 w-full"></div>
+                                <!-- Dynamic scrolling playhead tracking bar -->
+                                <div id="aboutScorePlayhead" class="score-playhead" style="left: 0%;"></div>
+
+                                <!-- Dynamic Notification Toast -->
+                                <div id="aboutScoreToast" class="score-toast">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                    <span id="aboutToastMessage" class="text-slate-300 font-medium">Success! Pin created.</span>
                                 </div>
-
-                                <!-- Sheet Music Clef Placeholder (Lucide or Styled) -->
-                                <div class="absolute left-6 top-16 opacity-30 text-white">
-                                    <i data-lucide="music-4" class="w-16 h-16 text-cyan-400"></i>
-                                </div>
-
-                                <div class="space-y-3 opacity-20 w-full mt-10">
-                                    <div class="border-b border-white h-1.5 w-full"></div>
-                                    <div class="border-b border-white h-1.5 w-full"></div>
-                                    <div class="border-b border-white h-1.5 w-full"></div>
-                                    <div class="border-b border-white h-1.5 w-full"></div>
-                                    <div class="border-b border-white h-1.5 w-full"></div>
-                                </div>
-
-                                <!-- Active playhead scrubbing line -->
-                                <div class="absolute inset-y-0 left-1/2 w-0.5 bg-cyan-400/80 shadow-[0_0_10px_#22d3ee] z-10 playhead-animate"></div>
-
                             </div>
 
-                            <!-- Bottom Audio Controller -->
-                            <div class="px-4 py-3 bg-slate-950/95 border-t border-white/10 flex flex-col gap-2">
-                                <div class="flex items-center justify-between text-[10px] text-slate-500">
-                                    <span>Dynamic MIDI Synthesizer Realization</span>
-                                    <span class="font-mono text-cyan-400">01:45 / 03:20</span>
+                            <!-- Bottom Audio Controller Console -->
+                            <div id="aboutAudioControllerPanel" class="px-5 py-4 bg-slate-950/95 border-t border-white/10 flex flex-col gap-2.5">
+                                <div class="flex items-center justify-between text-[10px]">
+                                    <span class="text-slate-500 font-semibold tracking-wide uppercase text-[8px]">Cloud MIDI Synthesizer Player</span>
+                                    <span id="aboutScoreTimer" class="font-mono text-cyan-400 font-bold bg-cyan-950/30 px-2 py-0.5 rounded border border-cyan-500/10">00:00 / 03:20</span>
                                 </div>
                                 <div class="flex items-center gap-4">
-                                    <button class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center text-white shrink-0 hover:scale-105 transition-transform">
-                                        <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                                    <!-- Play/Pause Button Trigger -->
+                                    <button id="aboutScorePlayBtn" class="w-10 h-10 rounded-full bg-cyan-500 flex items-center justify-center text-white shrink-0 hover:scale-105 transition-all shadow-[0_0_15px_rgba(34,188,248,0.4)]" onclick="toggleAboutScorePlayback()">
+                                        <i id="aboutPlayBtnIcon" data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
                                     </button>
                                     
-                                    <!-- Waveform simulation lines -->
-                                    <div class="flex items-center gap-1.5 flex-grow h-6">
-                                        <div class="interactive-waveform-bar active" style="height: 40%"></div>
-                                        <div class="interactive-waveform-bar active" style="height: 60%"></div>
-                                        <div class="interactive-waveform-bar active" style="height: 80%"></div>
-                                        <div class="interactive-waveform-bar active" style="height: 50%"></div>
-                                        <div class="interactive-waveform-bar active" style="height: 90%"></div>
-                                        <div class="interactive-waveform-bar active" style="height: 70%"></div>
-                                        <div class="interactive-waveform-bar active" style="height: 40%"></div>
-                                        <div class="interactive-waveform-bar" style="height: 60%"></div>
-                                        <div class="interactive-waveform-bar" style="height: 80%"></div>
-                                        <div class="interactive-waveform-bar" style="height: 50%"></div>
-                                        <div class="interactive-waveform-bar" style="height: 30%"></div>
-                                        <div class="interactive-waveform-bar" style="height: 70%"></div>
-                                        <div class="interactive-waveform-bar" style="height: 40%"></div>
-                                        <div class="interactive-waveform-bar" style="height: 60%"></div>
-                                        <div class="interactive-waveform-bar" style="height: 50%"></div>
-                                        <div class="interactive-waveform-bar" style="height: 30%"></div>
-                                        <div class="interactive-waveform-bar" style="height: 20%"></div>
+                                    <!-- Dynamic dancing Waveform bars -->
+                                    <div class="flex items-center gap-1.5 flex-grow h-7">
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 35%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 55%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 75%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 50%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 90%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 65%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 45%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 70%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 80%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 55%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 35%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 60%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 85%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 45%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 70%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 30%;"></div>
+                                        <div class="waveform-animated-bar flex-grow h-full bg-white/10 rounded" style="height: 20%;"></div>
                                     </div>
                                     
-                                    <button class="p-1 text-slate-400 hover:text-white transition-colors">
-                                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                    <button class="p-1.5 text-slate-400 hover:text-white rounded hover:bg-white/5 transition-colors">
+                                        <i data-lucide="volume-2" class="w-4.5 h-4.5"></i>
                                     </button>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Script containing the robust Vanilla JS interaction logic for About page -->
+        <script>
+            let aboutIsPlaying = false;
+            let aboutPlayheadInterval = null;
+            let aboutPlayheadLeft = 0;
+            let aboutSeconds = 0;
+            const aboutTotalDurationSeconds = 200; // 03:20
+
+            function toggleAboutScorePlayback() {
+                const playBtn = document.getElementById('aboutScorePlayBtn');
+                const panel = document.getElementById('aboutAudioControllerPanel');
+                const playhead = document.getElementById('aboutScorePlayhead');
+                const timer = document.getElementById('aboutScoreTimer');
+                const playBtnIcon = document.getElementById('aboutPlayBtnIcon');
+                
+                aboutIsPlaying = !aboutIsPlaying;
+                
+                if (aboutIsPlaying) {
+                    // Update state to playing
+                    panel.classList.add('playing');
+                    playBtn.classList.remove('bg-cyan-500');
+                    playBtn.classList.add('bg-violet-500');
+                    playBtnIcon.setAttribute('data-lucide', 'pause');
+                    
+                    // Interval to drive playhead and timer tracking
+                    aboutPlayheadInterval = setInterval(() => {
+                        aboutSeconds += 0.5;
+                        aboutPlayheadLeft = (aboutSeconds / aboutTotalDurationSeconds) * 100;
+                        
+                        if (aboutPlayheadLeft >= 100) {
+                            aboutPlayheadLeft = 0;
+                            aboutSeconds = 0;
+                        }
+                        
+                        playhead.style.left = aboutPlayheadLeft + '%';
+                        
+                        // Render timer format MM:SS
+                        const m = Math.floor(aboutSeconds / 60).toString().padStart(2, '0');
+                        const s = Math.floor(aboutSeconds % 60).toString().padStart(2, '0');
+                        timer.innerText = `${m}:${s} / 03:20`;
+                    }, 500);
+
+                    showAboutToast("Synthesizer playback active");
+                } else {
+                    // Update state to paused
+                    panel.classList.remove('playing');
+                    playBtn.classList.remove('bg-violet-500');
+                    playBtn.classList.add('bg-cyan-500');
+                    playBtnIcon.setAttribute('data-lucide', 'play');
+                    
+                    clearInterval(aboutPlayheadInterval);
+                    showAboutToast("Synthesizer playback paused");
+                }
+                
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            }
+
+            function changeAboutScoreVersion(ver) {
+                const canvas = document.getElementById('aboutScoreCanvas');
+                const title = document.getElementById('aboutScoreFileName');
+                
+                if (ver === 'v2') {
+                    canvas.style.backgroundImage = "url('assets/images/live_score_viewer.png')";
+                    title.innerText = "Symphony_No5_v2.musicxml";
+                    showAboutToast("Switched to Draft Version 2");
+                } else if (ver === 'v1') {
+                    canvas.style.backgroundImage = "url('assets/images/portfolio_score.png')";
+                    title.innerText = "Symphony_No5_v1_draft.musicxml";
+                    showAboutToast("Switched to Draft Version 1");
+                } else if (ver === 'final') {
+                    canvas.style.backgroundImage = "url('assets/images/sheet_music_preview.png')";
+                    title.innerText = "Symphony_No5_Final_Approved.musicxml";
+                    showAboutToast("Switched to Final Rendered Score");
+                }
+            }
+
+            function handleAboutScoreCanvasClick(event) {
+                // Return early if clicking standard annotation pins or select version
+                if (event.target.closest('.annotation-marker') || event.target.closest('#aboutScoreVersionSelect')) {
+                    return;
+                }
+                
+                const canvas = document.getElementById('aboutScoreCanvas');
+                const container = document.getElementById('aboutAnnotationPinsContainer');
+                const rect = canvas.getBoundingClientRect();
+                
+                // Compute click location in percentages
+                const clickX = ((event.clientX - rect.left) / rect.width) * 100;
+                const clickY = ((event.clientY - rect.top) / rect.height) * 100;
+                
+                // Create pin element
+                const newPin = document.createElement('div');
+                newPin.className = "annotation-marker";
+                newPin.style.left = `${clickX}%`;
+                newPin.style.top = `${clickY}%`;
+                
+                // Create tooltip element
+                const tooltip = document.createElement('div');
+                tooltip.className = "annotation-tooltip";
+                
+                tooltip.innerHTML = `
+                    <div class="flex items-center gap-2 mb-2 pb-1.5 border-b border-white/5">
+                        <div class="w-4 h-4 rounded-full bg-cyan-500 flex items-center justify-center text-white text-[8px] font-bold">ME</div>
+                        <span class="font-bold text-[10px] text-cyan-400">You (Composer)</span>
+                        <span class="text-[8px] text-slate-500 ml-auto">Just now</span>
+                    </div>
+                    <p class="text-[10px] text-slate-300 leading-normal text-left font-medium">Measure annotating. Left feedback at this exact measure.</p>
+                `;
+                
+                newPin.appendChild(tooltip);
+                container.appendChild(newPin);
+                
+                showAboutToast("Annotation pin created successfully!");
+            }
+
+            function showAboutToast(msg) {
+                const toast = document.getElementById('aboutScoreToast');
+                const text = document.getElementById('aboutToastMessage');
+                
+                text.innerText = msg;
+                toast.classList.add('visible');
+                
+                setTimeout(() => {
+                    toast.classList.remove('visible');
+                }, 3000);
+            }
+        </script>
                 </div>
             </div>
         </section>

@@ -125,9 +125,9 @@ async function loadComponents() {
 
                     <div class="flex items-center gap-4">
                         <div class="hidden lg:flex items-center gap-3 bg-white/5 p-1 rounded-full border border-white/10 theme-controls">
-                            <button id="themeToggle" class="p-2 hover:bg-white/10 rounded-full transition-colors"><i data-lucide="moon" class="w-4 h-4"></i></button>
-                            <button id="rtlToggle" class="p-2 hover:bg-white/10 rounded-full transition-colors"><span class="text-[10px] font-black tracking-tighter">RTL</span></button>
-                            <a href="login.html" class="p-2 hover:bg-white/10 rounded-full transition-colors"><i data-lucide="user" class="w-4 h-4"></i></a>
+                            <button id="themeToggle" class="p-2 hover:bg-white/10 rounded-full transition-colors" title="Toggle Theme"><i data-lucide="moon" class="w-4 h-4"></i></button>
+                            <button id="rtlToggle" class="p-2 hover:bg-white/10 rounded-full transition-colors" title="Toggle RTL Layout"><i data-lucide="arrow-left-right" class="w-4 h-4"></i></button>
+                            <a href="login.html" class="p-2 hover:bg-white/10 rounded-full transition-colors" title="Account"><i data-lucide="user" class="w-4 h-4"></i></a>
                         </div>
                         <button id="mobileMenuBtn" class="lg:hidden p-2 text-primary hover:bg-slate-500/10 rounded-lg transition-colors">
                             <i data-lucide="menu" class="w-8 h-8"></i>
@@ -163,8 +163,8 @@ async function loadComponents() {
                     </div>
                     <div class="flex items-center justify-between pt-8 border-t border-white/10 mt-6">
                         <div class="flex items-center gap-4">
-                            <button id="themeToggleMobile" class="p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors"><i data-lucide="moon" class="w-6 h-6"></i></button>
-                            <button id="rtlToggleMobile" class="p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors"><span class="text-sm font-black">RTL</span></button>
+                            <button id="themeToggleMobile" class="p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors" title="Toggle Theme"><i data-lucide="moon" class="w-6 h-6"></i></button>
+                            <button id="rtlToggleMobile" class="p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors" title="Toggle RTL Layout"><i data-lucide="arrow-left-right" class="w-6 h-6"></i></button>
                         </div>
                         <a href="login.html" class="p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors flex items-center gap-3">
                             <span class="text-sm font-bold">Account</span>
